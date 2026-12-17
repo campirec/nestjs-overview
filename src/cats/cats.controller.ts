@@ -1,0 +1,36 @@
+import { Controller, Get, Query, Req, Header, Redirect } from '@nestjs/common';
+import type { Request } from 'express'
+import { z } from 'zod';
+import { CatsService } from './cats.service.js';
+import { Utils } from '../utils/utils.js';
+
+@Controller('cats')
+export class CatsController {
+
+  constructor(
+    private readonly catsService: CatsService,
+    private readonly utils: Utils
+  ) {}
+
+  @Get()
+  findAll(@Req() req: Request, @Query('uid', { schema: z.coerce.number().int().positive()}) uid: number) :string {
+    console.log(this.utils.getCurrentTime())
+    return req.url + ' This action return all cats. ' + uid
+  }
+
+  @Get('breed')
+  @Header('Cache-Control', 'no-cache')
+  @Header('content-type', 'application/json')
+  breed(): object {
+    return {action: 'breed cat'}
+  }
+
+  @Get('breed2')
+  @Redirect('https://www.vzan.com', 302)
+  breed2(@Query('to') to: string) {
+    console.log('to,', to)
+    if (to === 'baidu') {
+      return { url: 'https://www.baidu.com' }
+    }
+  }
+}
