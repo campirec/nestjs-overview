@@ -1,6 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Req } from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { FeatureFlagsService } from './feature-flags/feature-flags.service.js';
+import type { Request } from 'express';
 
 @Controller()
 export class AppController {
@@ -10,10 +11,10 @@ export class AppController {
   ) {}
 
   @Get()
-  getHello(): string {
-    console.log(this.ff.isEnabled('test'))
+  getHello(@Req() req: Request): string {
     console.log(this.ff.isEnabled('newCheckout'))
     console.log(this.ff.isEnabled('betaDashboard'))
+    console.log(req.user);
     return this.appService.getHello();
   }
 }

@@ -14,7 +14,7 @@ export class CatsController {
 
   @Get()
   findAll(@Req() req: Request, @Query('uid', { schema: z.coerce.number().int().positive()}) uid: number) :string {
-    console.log(this.utils.getCurrentTime())
+    console.log(this.utils.getCurrentTime(), req.user)
     return req.url + ' This action return all cats. ' + uid
   }
 
@@ -28,7 +28,6 @@ export class CatsController {
   @Get('breed2')
   @Redirect('https://www.vzan.com', 302)
   breed2(@Query('to') to: string) {
-    console.log('to,', to)
     if (to === 'baidu') {
       return { url: 'https://www.baidu.com' }
     }

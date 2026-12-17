@@ -6,6 +6,7 @@ async function bootstrap() {
     routeConflictPolicy: { duplicate: 'error', shadow: 'warn' },
     routeResolutionStrategy: 'specificity',
   });
+  app.setGlobalPrefix('api')
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
