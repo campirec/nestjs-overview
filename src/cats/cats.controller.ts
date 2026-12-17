@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Req, Header, Redirect } from '@nestjs/common';
+import { Controller, Get, Query, Req, Header, Redirect, HttpStatus, HttpException } from '@nestjs/common';
 import type { Request } from 'express'
 import { z } from 'zod';
 import { CatsService } from './cats.service.js';
@@ -22,6 +22,7 @@ export class CatsController {
   @Header('Cache-Control', 'no-cache')
   @Header('content-type', 'application/json')
   breed(): object {
+    throw new HttpException('3333 Forbidden', HttpStatus.FORBIDDEN);
     return {action: 'breed cat'}
   }
 
